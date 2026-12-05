@@ -1,21 +1,33 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { Conference } from '../../Models/conference';
+import { RouterLink } from '@angular/router';
+import { Confservice } from '../../services/confservice';
+import { Booking } from '../../services/booking';
 
 @Component({
   selector: 'app-conference-details',
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   templateUrl: './conference-details.html',
   styleUrl: './conference-details.css',
 })
 export class ConferenceDetails {
-  // reçu du parent (ConferenceList)
-  conference = input<Conference | null>(null);
+  private confservice = inject(Confservice);
+  private booking = inject(Booking);
 
-  // envoyé au parent quand on clique sur S'inscrire
-  registered = output<Conference>();
+  // paramètre :id de la route (withComponentInputBinding)
+  id = input<string>();
 
-  getPlaces(c: Conference) {
-    return c.maxParticipants - c.nbParticipants;
+  conference = computed(() => this.confservice.getById(Number(this.id())));
+
+  getPlaces() {
+    const c = this.conference();
+    return c ? this.confservice.getPlaces(c) : 0;
+  }
+
+  register() {
+    const c = this.conference();
+    if (c) {
+      this.booking.reserver(c);
+    }
   }
 }

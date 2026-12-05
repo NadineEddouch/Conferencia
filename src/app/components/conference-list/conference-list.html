@@ -4,7 +4,7 @@
       <div class="section-icon">📅</div>
       <div>
         <h2>Liste des conférences à venir</h2>
-        <p class="hint">Cliquez sur une conférence pour afficher ses détails.</p>
+        <p class="hint">Cliquez sur « Voir détails » pour afficher une conférence.</p>
       </div>
     </div>
 
@@ -20,10 +20,7 @@
 
       <div class="grid">
         @for (c of getConferences(); track c.id) {
-          <article
-            class="conf-card"
-            [class.selected]="selectedConference()?.id === c.id"
-            (click)="select(c)">
+          <article class="conf-card">
             <h3>{{ c.title | uppercase }}</h3>
 
             <p><strong>Date :</strong> {{ c.date | date: 'dd/MM/yyyy' }}</p>
@@ -38,6 +35,8 @@
               (click)="register(c)">
               S'inscrire
             </button>
+
+            <a class="details-link" [routerLink]="['/conferences', c.id]">Voir détails</a>
           </article>
         } @empty {
           <p class="empty">Aucune conférence à venir ne correspond à votre recherche.</p>
@@ -46,8 +45,3 @@
     }
   </div>
 </section>
-
-<!-- Composant enfant : on lui envoie la conférence choisie, il nous renvoie l'inscription -->
-<app-conference-details
-  [conference]="selectedConference()"
-  (registered)="register($event)" />

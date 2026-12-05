@@ -126,3 +126,5 @@
   border-color: #93c5fd;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
+.details-link { display: inline-block; margin-left: 10px; color: #0f766e; font-weight: bold; text-decoration: none; }
+.details-link:hover { text-decoration: underline; }

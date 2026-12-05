@@ -1,1 +1,21 @@
-main { max-width: 1000px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+app-footer {
+  margin-top: auto;
+}
+app-root {
+  display: block;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
